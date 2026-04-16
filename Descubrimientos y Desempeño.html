@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liverpool · Dashboard Tableau</title>
+  <link rel="icon" href="images/favicon.png" type="image/png"><script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pink: {
+              DEFAULT: '#D4006A',
+              light:   '#F0338A',
+              soft:    '#FAE6F2',
+            },
+            purple: {
+              soft: '#EDE8F8',
+            },
+            lavender: '#C9C2F0',
+            brand: {
+              green:      '#12A670',
+              'green-bg': '#E6F7F1',
+            },
+            ink:    '#1A1A2E',
+            muted:  '#6B6B8A',
+            border: '#E2DFF5',
+          },
+          fontFamily: {
+            sora:  ['Sora', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    body {
+      background: linear-gradient(135deg, #EEE9FF 0%, #F9E8F4 50%, #F0F4FF 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1A1A2E;
+      display: flex;
+      flex-direction: column;
+    }
+    nav { backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body>
+ 
+  <!-- ═══════════════════════  NAV  ═══════════════════════ -->
+  <nav class="z-50 flex justify-between items-center bg-white/75 px-12 border-border border-b h-16 shrink-0">
+    <div class="flex items-center gap-3.5">
+      <div class="flex items-center gap-2 font-sora font-bold text-pink text-xl">
+        <img src="/images/liverpool-logo.jpg" alt="Liverpool Logo" class="w-36">
+
+      </div>
+      <div class="mx-1 bg-border w-px h-5"></div>
+      <span class="font-medium text-muted text-sm">Inteligencia de Marcas</span>
+    </div>
+ 
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="hover:bg-purple-soft px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink text-sm transition-all">Inicio</a>
+      <a href="Descubrimientos y Desempeño.html" class="px-3.5 pb-1 border-pink border-b-2 font-medium text-pink text-sm">Descubrimientos y Desempeño</a>
+      <a href="optimización.html" class="hover:bg-purple-soft px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink text-sm transition-all">Optimización de Renovaciones</a>
+      <a href="ayuda.html" class="hover:bg-purple-soft px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink text-sm transition-all">Ayuda</a>
+    </div>
+ 
+    <div class="flex items-center gap-2.5 cursor-pointer">
+      <div class="text-right">
+        <div class="font-semibold text-[13px] text-ink">Ana Martínez ∨</div>
+        <div class="text-[11px] text-muted">Área Legal</div>
+      </div>
+      <div class="flex justify-center items-center bg-pink rounded-full w-9 h-9 font-sora font-bold text-white text-xs">AM</div>
+    </div>
+  </nav>
+ 
+  <!-- ═══════════════════════  SUBHEADER  ═══════════════════════ -->
+  <div class="flex justify-between items-center bg-white/50 px-12 py-3 border-border border-b shrink-0">
+    <div class="flex items-center gap-3">
+      <!-- Breadcrumb -->
+      <span class="font-medium text-[12px] text-muted">Dashboard</span>
+      <svg class="w-3 h-3 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+      <span class="font-semibold text-[12px] text-ink">Análisis de Marcas · Tableau</span>
+    </div>
+ 
+    <div class="flex items-center gap-2">
+      <!-- Badge Tableau -->
+      <div class="flex items-center gap-1.5 bg-white px-3 py-1.5 border border-border rounded-xl">
+        <div class="bg-brand-green rounded-full w-2 h-2"></div>
+        <span class="font-sora font-semibold text-[11px] text-muted">Tableau Public</span>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ═══════════════════════  MAIN CONTENT  ═══════════════════════ -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- IFRAME AREA -->
+    <div class="flex-1 overflow-hidden">
+      <iframe
+        src="https://public.tableau.com/views/DashboardLiverpool_17762175263820/Dashboard1?:embed=y&:display_count=yes&:showVizHome=no&:toolbar=no&:language=es-ES"
+        class="border-0 w-full h-full"
+        allowfullscreen
+        title="Dashboard Liverpool · Tableau"
+      ></iframe>
+    </div>
+
+    <!-- CHATBOT PANEL -->
+    <div class="flex flex-col bg-white border-border border-l w-80 overflow-hidden">
+      <div class="bg-purple-soft px-4 py-4 border-border border-b">
+        <div class="flex items-center gap-3">
+          <div class="flex justify-center items-center bg-pink rounded-full w-10 h-10 text-white">
+            <span class="font-sora font-bold">IA</span>
+          </div>
+          <div>
+            <div class="font-sora font-semibold text-ink text-sm">Asistente Inteligente</div>
+            <div class="text-[11px] text-muted">Chat de insights</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 space-y-4 p-4 overflow-y-auto">
+        <div class="space-y-2">
+          <div class="bg-purple-soft px-3 py-2 rounded-2xl max-w-[85%] text-ink text-sm">
+            <p>Hola, soy tu asistente de Tableau. Puedo ayudarte a entender las métricas del dashboard.</p>
+          </div>
+          <div class="self-end bg-pink px-3 py-2 rounded-2xl max-w-[85%] text-white text-sm">
+            <p>¿Qué significa la variación de ventas en el último trimestre?</p>
+          </div>
+          <div class="bg-purple-soft px-3 py-2 rounded-2xl max-w-[85%] text-ink text-sm">
+            <p>La variación muestra el cambio porcentual respecto al periodo anterior, útil para identificar tendencias y oportunidades.</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 border-border border-t">
+        <div class="flex items-center gap-3">
+          <input type="text" placeholder="Escribe tu mensaje..." class="flex-1 px-3 py-2 border border-border focus:border-transparent rounded-xl focus:outline-none focus:ring-2 focus:ring-pink text-ink text-sm" />
+          <button class="inline-flex justify-center items-center bg-pink hover:bg-pink-light px-4 py-2 rounded-xl font-medium text-white text-sm">
+            Enviar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

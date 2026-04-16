@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liverpool · Inteligencia de Marcas</title>
+  <link rel="icon" href="images/favicon.png" type="image/png"><script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pink: {
+              DEFAULT: '#D4006A',
+              light:   '#F0338A',
+              soft:    '#FAE6F2',
+            },
+            purple: {
+              soft:    '#EDE8F8',
+            },
+            lavender: '#C9C2F0',
+            brand: {
+              green:    '#12A670',
+              'green-bg': '#E6F7F1',
+            },
+            ink:   '#1A1A2E',
+            muted: '#6B6B8A',
+            border:'#E2DFF5',
+            'bg-1': '#EEE9FF',
+            'bg-2': '#F9E8F4',
+            'bg-3': '#F0F4FF',
+          },
+          fontFamily: {
+            sora:  ['Sora', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          keyframes: {
+            fadeUp: {
+              from: { opacity: '0', transform: 'translateY(16px)' },
+              to:   { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.4s ease both',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos mínimos que Tailwind no puede expresar con utilidades puras */
+    body { background: linear-gradient(135deg, #EEE9FF 0%, #F9E8F4 50%, #F0F4FF 100%); }
+    nav  { backdrop-filter: blur(12px); }
+    .search-wrapper:focus-within { border-color: #D4006A; box-shadow: 0 4px 32px rgba(212,0,106,0.15); }
+    .bottom-blur { backdrop-filter: blur(8px); }
+    input::placeholder { color: #B0ACC8; }
+  </style>
+</head>
+<body class="min-h-screen font-inter text-ink">
+ 
+  <!-- NAV -->
+  <nav class="top-0 z-50 sticky flex justify-between items-center bg-white/75 px-12 border-border border-b h-16">
+    <div class="flex items-center gap-3.5">
+      <div class="flex items-center gap-2 font-sora font-bold text-pink text-xl">
+        <img src="/images/liverpool-logo.jpg" alt="Liverpool Logo" class="w-36">
+
+      </div>
+      <div class="mx-1 bg-border w-px h-5.5"></div>
+      <span class="font-medium text-muted text-sm">Inteligencia de Marcas</span>
+    </div>
+ 
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="px-3.5 pb-1 border-pink border-b-2 font-medium text-pink text-sm">Inicio</a>
+      <a href="Descubrimientos y Desempeño.html" class="hover:bg-purple-soft px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink text-sm transition-all">Descubrimientos y Desempeño</a>
+      <a href="optimización.html" class="hover:bg-purple-soft px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink text-sm transition-all">Optimización de Renovaciones</a>
+      <a href="ayuda.html" class="hover:bg-purple-soft px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink text-sm transition-all">Ayuda</a>
+    </div>
+ 
+    <div class="flex items-center gap-2.5 cursor-pointer">
+      <div class="text-right">
+        <div class="font-semibold text-[13px] text-ink">Ana Martínez ∨</div>
+        <div class="text-[11px] text-muted">Área Legal</div>
+      </div>
+      <div class="flex justify-center items-center bg-pink rounded-full w-9 h-9 font-sora font-bold text-white text-xs">AM</div>
+    </div>
+  </nav>
+ 
+  <!-- HERO -->
+  <section class="px-6 pt-16 pb-10 text-center">
+    <h1 class="mb-3 font-sora font-extrabold text-[52px] text-ink leading-tight tracking-tight">Consulta tu marca</h1>
+    <p class="mb-9 text-muted text-lg">Analiza vigencia y recibe una recomendación clara</p>
+ 
+    <div class="flex items-center bg-white shadow-[0_4px_24px_rgba(180,120,200,0.13)] mx-auto mb-10 border border-border rounded-2xl max-w-xl overflow-hidden transition-all search-wrapper">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Escribe el nombre de una marca"
+        class="flex-1 bg-transparent px-5 py-4 border-none outline-none font-inter text-[15px] text-ink"
+      />
+      <button
+        class="flex items-center gap-2 bg-pink hover:bg-pink-light px-7 py-4 border-none rounded-r-[13px] font-sora font-semibold text-[15px] text-white whitespace-nowrap active:scale-[0.98] transition-colors cursor-pointer"
+        onclick="analizar()"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        Analizar
+      </button>
+    </div>
+  </section>
+ 
+  <!-- CARD -->
+  <div class="flex justify-center px-6 pb-10">
+    <div
+      id="marcaCard"
+      class="bg-white shadow-[0_8px_40px_rgba(180,120,200,0.12)] px-8 pt-7 pb-6 border border-border rounded-[20px] w-full max-w-xl animate-fade-up"
+    >
+      <div class="flex items-start gap-5 mb-5">
+        <!-- Icono -->
+        <div class="flex justify-center items-center bg-purple-soft rounded-[14px] w-[72px] h-[72px] shrink-0">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9C2F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
+ 
+        <!-- Info -->
+        <div class="flex-1">
+          <div class="mb-0.5 font-medium text-muted text-xs">Marca:</div>
+          <div id="brandName" class="mb-1 font-sora font-extrabold text-[22px] text-ink">JUST WALK OUT</div>
+          <div id="brandClass" class="text-[13px] text-muted">Clase: 9</div>
+        </div>
+ 
+        <!-- Status -->
+        <div class="text-right">
+          <div class="mb-1.5 font-medium text-muted text-xs">Estatus:</div>
+          <div class="inline-flex items-center gap-1.5 bg-brand-green-bg px-3.5 py-1.5 border border-[#A8E8D0] rounded-full font-sora font-bold text-[13px] text-brand-green">
+            <div class="bg-brand-green rounded-full w-2 h-2"></div>
+            VIGENTE
+          </div>
+          <div class="mt-1.5 text-[13px] text-muted">Vigencia: <span class="font-semibold text-ink">12/07/2026</span></div>
+        </div>
+      </div>
+ 
+      <div class="mb-4 bg-border h-px"></div>
+ 
+      <div class="flex items-center gap-2 mb-5">
+        <span class="font-semibold text-[15px] text-ink">Recomendación:</span>
+        <span class="font-sora font-bold text-[15px] text-brand-green">Renovar</span>
+      </div>
+ 
+      <div class="gap-3 grid grid-cols-2">
+        <button class="flex justify-center items-center gap-1.5 bg-white hover:bg-pink-soft px-4 py-3.5 border border-border hover:border-pink rounded-xl font-inter font-medium text-[14px] text-ink hover:text-pink transition-all cursor-pointer">
+          Ver análisis completo →
+        </button>
+        <button onclick="buscarOtra()" class="flex justify-center items-center gap-1.5 bg-white hover:bg-pink-soft px-4 py-3.5 border border-border hover:border-pink rounded-xl font-inter font-medium text-[14px] text-ink hover:text-pink transition-all cursor-pointer">
+          Buscar otra marca →
+        </button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- BOTTOM NAV -->
+  <div class="flex justify-center px-6 pb-12">
+    <div class="bottom-blur flex items-center">
+      <button class="flex items-center gap-2 bg-white/70 hover:bg-white px-7 py-3.5 border border-border hover:border-pink rounded-l-[14px] font-medium text-muted hover:text-pink text-sm transition-all cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+        </svg>
+        Portafolio
+      </button>
+      <button class="hover:z-10 flex items-center gap-2 bg-white/70 hover:bg-white px-7 py-3.5 border border-border hover:border-pink border-l-0 font-medium text-muted hover:text-pink text-sm transition-all cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        Competencia
+      </button>
+      <button class="hover:z-10 flex items-center gap-2 bg-white/70 hover:bg-white px-7 py-3.5 border border-border hover:border-pink border-l-0 font-medium text-muted hover:text-pink text-sm transition-all cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+        </svg>
+        Tendencias
+      </button>
+      <button class="hover:z-10 flex items-center gap-2 bg-white/70 hover:bg-white px-7 py-3.5 border border-border hover:border-pink border-l-0 rounded-r-[14px] font-medium text-muted hover:text-pink text-sm transition-all cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Riesgo legal
+      </button>
+    </div>
+  </div>
+ 
+  <script>
+    function analizar() {
+      const input = document.getElementById('searchInput').value.trim();
+      if (!input) return;
+      document.getElementById('brandName').textContent = input.toUpperCase();
+      const card = document.getElementById('marcaCard');
+      card.style.animation = 'none';
+      void card.offsetWidth;
+      card.style.animation = '';
+      card.classList.remove('animate-fade-up');
+      void card.offsetWidth;
+      card.classList.add('animate-fade-up');
+    }
+ 
+    function buscarOtra() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchInput').focus();
+    }
+ 
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') analizar();
+    });
+  </script>
+</body>
+</html>
